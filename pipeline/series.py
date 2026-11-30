@@ -15,7 +15,7 @@ SERIES = {
     # ---------------- INEGI (Banco de Indicadores API, source BIE-BISE) -------
     "gdp_yoy": {
         "provider": "inegi", "code": "736183", "freq": "Q",
-        "name": "Real GDP, annual % change (seasonally adjusted)",
+        "name": "Real GDP, annual % change (original figures)",
         "units": "% change vs same quarter of previous year",
         "source": "INEGI, Producto Interno Bruto Trimestral (base 2018)",
         "check_url": "https://www.inegi.org.mx/temas/pib/",
@@ -43,9 +43,9 @@ SERIES = {
     },
     "unemployment": {
         "provider": "inegi", "code": "444612", "freq": "M",
-        "name": "Unemployment rate (ENOE)",
-        "units": "% of the economically active population",
-        "source": "INEGI, Encuesta Nacional de Ocupación y Empleo (ENOE)",
+        "name": "Urban unemployment rate (32 cities, ENOE)",
+        "units": "% of the economically active population in the 32 largest cities",
+        "source": "INEGI, ENOE, agregado urbano de 32 ciudades",
         "check_url": "https://www.inegi.org.mx/temas/empleo/",
     },
     "exports": {
