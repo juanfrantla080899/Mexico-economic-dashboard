@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mexico Economic Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="viz-root">
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Macro dashboard · Mexico</p>
+    <h1>Mexico Economic Monitor</h1>
+    <p class="question"><span>Guiding question</span>Is Mexico's economy slowing, and is Banxico's rate cutting consistent with inflation, the peso and external conditions?</p>
+    <div class="refresh" id="refresh">
+      <div><span class="k">Last successful refresh</span><span class="v" id="lastOk">loading…</span></div>
+      <div><span class="k">Last refresh attempt</span><span class="v" id="lastTry">loading…</span></div>
+      <div><span class="k">Schedule</span><span class="v">Automatic, several times a day</span></div>
+    </div>
+    <p class="fine">Refresh times describe when this page last downloaded data. Each chart shows its own <b>latest observation date</b>, which is the period the newest data point refers to.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-label="Headline indicators">
+    <h2 class="section">At a glance</h2>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <div class="toolbar" role="group" aria-label="Time range">
+    <span>Time range</span>
+    <button data-range="2015" class="on">Since 2015</button>
+    <button data-range="5">Last 5 years</button>
+    <button data-range="2">Last 2 years</button>
+  </div>
+
+  <section class="grid" id="cards"></section>
+
+  <section class="panel" id="verify">
+    <h2 class="section">Verification against original sources</h2>
+    <p class="note">One observation from each series, read from this dashboard and compared with the value published on the source's own website.</p>
+    <div class="tablewrap"><table id="verifyTable"></table></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section">Refresh log</h2>
+    <p class="note">Every scheduled run is recorded, including runs where no source had published new data. Full raw log: <a href="refresh_log.json">refresh_log.json</a>.</p>
+    <div class="tablewrap"><table id="logTable"></table></div>
+  </section>
+
+  <section class="panel method">
+    <h2 class="section">Methodology and conventions</h2>
+    <ul>
+      <li><b>Exchange rate quotation.</b> The FIX rate is quoted as Mexican pesos per one US dollar (MXN per USD). A <em>higher</em> number means a <em>weaker</em> peso.</li>
+      <li><b>Real effective exchange rate.</b> BIS broad index, consumer price based, 2020 = 100. It compares the peso with a trade weighted basket of currencies after adjusting for inflation differences. A <em>higher</em> number means the peso is <em>stronger</em> in real terms (Mexican goods relatively more expensive abroad).</li>
+      <li><b>Annual % change.</b> Value in a period divided by the value in the same period one year earlier, minus one. Comparing with the same month or quarter a year earlier removes most seasonal effects.</li>
+      <li><b>Rolling 12 month totals</b> (trade, remittances) add up the latest twelve monthly values, which smooths month to month noise and seasonality.</li>
+      <li><b>Real policy rate</b> is the Banxico target rate at month end minus headline annual inflation for that month (an ex post measure). Positive values mean monetary policy is restraining demand.</li>
+      <li><b>Sample period</b> starts in January 2015, enough to show the 2020 pandemic shock, the 2021 to 2023 inflation surge and the current easing cycle.</li>
+      <li><b>Sources</b> are official: INEGI (national statistics agency), Banco de México (central bank) and the Bank for International Settlements. Data are downloaded through each institution's public API. Recent values may be revised by the source.</li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap foot">Built with Python and Chart.js · data refreshed by GitHub Actions · <a href="data.json">download all data (JSON)</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
