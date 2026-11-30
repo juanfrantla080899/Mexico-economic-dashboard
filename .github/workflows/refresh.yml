@@ -1,0 +1,59 @@
+name: Refresh data and publish dashboard
+
+# Mexico City is UTC-6 all year (no daylight saving since 2022). Times below are UTC.
+on:
+  schedule:
+    - cron: "20 12 * * 1-5"   # 06:20 Mexico City, right after INEGI's 06:00 releases
+    - cron: "40 18 * * 1-5"   # 12:40 Mexico City, after Banxico publishes the FIX rate
+    - cron: "20 19 * * 1-5"   # 13:20 Mexico City, after Banxico's 13:00 policy announcements
+    - cron: "7 */4 * * *"     # every 4 hours as a catch-all (BIS, revisions, late releases)
+  workflow_dispatch:          # "Run workflow" button for a manual refresh
+  push:
+    branches: [main]
+    paths: ["docs/index.html", "docs/app.js", "docs/style.css", "pipeline/**", ".github/workflows/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download data from Banxico, INEGI and BIS
+        env:
+          BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
+          INEGI_TOKEN: ${{ secrets.INEGI_TOKEN }}
+        run: python pipeline/fetch.py
+
+      - name: Save data and refresh log to the repository
+        run: |
+          git config user.name  "dashboard-bot"
+          git config user.email "dashboard-bot@users.noreply.github.com"
+          git add docs/data.json docs/refresh_log.json
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "Data refresh $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git pull --rebase --autostash origin main
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
