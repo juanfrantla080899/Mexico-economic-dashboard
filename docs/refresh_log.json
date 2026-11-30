@@ -1,0 +1,75 @@
+[
+ {
+  "run_utc": "2026-11-30T19:16:43Z",
+  "result": "partial",
+  "series_ok": 1,
+  "series_total": 12,
+  "series_with_new_data": 1,
+  "trigger": "push",
+  "details": [
+   {
+    "series": "gdp_yoy",
+    "status": "error",
+    "error": "INEGI_TOKEN is not set"
+   },
+   {
+    "series": "igae",
+    "status": "error",
+    "error": "INEGI_TOKEN is not set"
+   },
+   {
+    "series": "infl_headline",
+    "status": "error",
+    "error": "INEGI_TOKEN is not set"
+   },
+   {
+    "series": "infl_core",
+    "status": "error",
+    "error": "INEGI_TOKEN is not set"
+   },
+   {
+    "series": "unemployment",
+    "status": "error",
+    "error": "INEGI_TOKEN is not set"
+   },
+   {
+    "series": "exports",
+    "status": "error",
+    "error": "INEGI_TOKEN is not set"
+   },
+   {
+    "series": "imports",
+    "status": "error",
+    "error": "INEGI_TOKEN is not set"
+   },
+   {
+    "series": "trade_balance",
+    "status": "error",
+    "error": "INEGI_TOKEN is not set"
+   },
+   {
+    "series": "policy_rate",
+    "status": "error",
+    "error": "BANXICO_TOKEN is not set"
+   },
+   {
+    "series": "usdmxn",
+    "status": "error",
+    "error": "BANXICO_TOKEN is not set"
+   },
+   {
+    "series": "remittances",
+    "status": "error",
+    "error": "BANXICO_TOKEN is not set"
+   },
+   {
+    "series": "reer",
+    "status": "ok",
+    "n_obs": 142,
+    "latest_date": "2026-10-01",
+    "latest_value": 132.34,
+    "new_data": true
+   }
+  ]
+ }
+]
