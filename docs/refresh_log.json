@@ -1,5 +1,111 @@
 [
  {
+  "run_utc": "2026-12-09T11:01:59Z",
+  "result": "success",
+  "series_ok": 12,
+  "series_total": 12,
+  "series_with_new_data": 0,
+  "trigger": "schedule",
+  "details": [
+   {
+    "series": "gdp_yoy",
+    "status": "ok",
+    "n_obs": 47,
+    "latest_date": "2026-07-01",
+    "latest_value": 3.2724736670956,
+    "new_data": false
+   },
+   {
+    "series": "igae",
+    "status": "ok",
+    "n_obs": 141,
+    "latest_date": "2026-09-01",
+    "latest_value": 106.84374414655386,
+    "new_data": false
+   },
+   {
+    "series": "infl_headline",
+    "status": "ok",
+    "n_obs": 142,
+    "latest_date": "2026-10-01",
+    "latest_value": 3.75,
+    "new_data": false
+   },
+   {
+    "series": "infl_core",
+    "status": "ok",
+    "n_obs": 142,
+    "latest_date": "2026-10-01",
+    "latest_value": 3.8,
+    "new_data": false
+   },
+   {
+    "series": "unemployment",
+    "status": "ok",
+    "n_obs": 142,
+    "latest_date": "2026-10-01",
+    "latest_value": 3.3729245862062665,
+    "new_data": false
+   },
+   {
+    "series": "exports",
+    "status": "ok",
+    "n_obs": 142,
+    "latest_date": "2026-10-01",
+    "latest_value": 86008.738,
+    "new_data": false
+   },
+   {
+    "series": "imports",
+    "status": "ok",
+    "n_obs": 142,
+    "latest_date": "2026-10-01",
+    "latest_value": 85710.5,
+    "new_data": false
+   },
+   {
+    "series": "trade_balance",
+    "status": "ok",
+    "n_obs": 142,
+    "latest_date": "2026-10-01",
+    "latest_value": 298.239,
+    "new_data": false
+   },
+   {
+    "series": "policy_rate",
+    "status": "ok",
+    "n_obs": 4349,
+    "latest_date": "2026-12-09",
+    "latest_value": 6.25,
+    "new_data": false
+   },
+   {
+    "series": "usdmxn",
+    "status": "ok",
+    "n_obs": 3001,
+    "latest_date": "2026-12-08",
+    "latest_value": 19.9158,
+    "new_data": false
+   },
+   {
+    "series": "remittances",
+    "status": "ok",
+    "n_obs": 142,
+    "latest_date": "2026-10-01",
+    "latest_value": 6068.6605,
+    "new_data": false
+   },
+   {
+    "series": "reer",
+    "status": "ok",
+    "n_obs": 142,
+    "latest_date": "2026-10-01",
+    "latest_value": 132.34,
+    "new_data": false
+   }
+  ]
+ },
+ {
   "run_utc": "2026-12-09T04:10:01Z",
   "result": "success",
   "series_ok": 12,
