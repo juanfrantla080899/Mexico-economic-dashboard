@@ -1,5 +1,108 @@
 [
  {
+  "run_utc": "2026-12-25T00:02:16Z",
+  "result": "partial",
+  "series_ok": 11,
+  "series_total": 12,
+  "series_with_new_data": 1,
+  "trigger": "schedule",
+  "details": [
+   {
+    "series": "gdp_yoy",
+    "status": "ok",
+    "n_obs": 47,
+    "latest_date": "2026-07-01",
+    "latest_value": 3.2724736670956,
+    "new_data": false
+   },
+   {
+    "series": "igae",
+    "status": "ok",
+    "n_obs": 142,
+    "latest_date": "2026-10-01",
+    "latest_value": 111.1466049887635,
+    "new_data": false
+   },
+   {
+    "series": "infl_headline",
+    "status": "ok",
+    "n_obs": 143,
+    "latest_date": "2026-11-01",
+    "latest_value": 3.88,
+    "new_data": false
+   },
+   {
+    "series": "infl_core",
+    "status": "ok",
+    "n_obs": 143,
+    "latest_date": "2026-11-01",
+    "latest_value": 3.65,
+    "new_data": false
+   },
+   {
+    "series": "unemployment",
+    "status": "ok",
+    "n_obs": 143,
+    "latest_date": "2026-11-01",
+    "latest_value": 3.1875043064065522,
+    "new_data": false
+   },
+   {
+    "series": "exports",
+    "status": "ok",
+    "n_obs": 143,
+    "latest_date": "2026-11-01",
+    "latest_value": 81321.253,
+    "new_data": false
+   },
+   {
+    "series": "imports",
+    "status": "ok",
+    "n_obs": 143,
+    "latest_date": "2026-11-01",
+    "latest_value": 80063.379,
+    "new_data": false
+   },
+   {
+    "series": "trade_balance",
+    "status": "ok",
+    "n_obs": 143,
+    "latest_date": "2026-11-01",
+    "latest_value": 1257.874,
+    "new_data": false
+   },
+   {
+    "series": "policy_rate",
+    "status": "ok",
+    "n_obs": 4365,
+    "latest_date": "2026-12-25",
+    "latest_value": 6.25,
+    "new_data": true
+   },
+   {
+    "series": "usdmxn",
+    "status": "ok",
+    "n_obs": 3013,
+    "latest_date": "2026-12-24",
+    "latest_value": 19.851,
+    "new_data": false
+   },
+   {
+    "series": "remittances",
+    "status": "ok",
+    "n_obs": 142,
+    "latest_date": "2026-10-01",
+    "latest_value": 6068.6605,
+    "new_data": false
+   },
+   {
+    "series": "reer",
+    "status": "error",
+    "error": "HTTPError: HTTP Error 503: Service Unavailable"
+   }
+  ]
+ },
+ {
   "run_utc": "2026-12-24T23:37:19Z",
   "result": "partial",
   "series_ok": 11,
